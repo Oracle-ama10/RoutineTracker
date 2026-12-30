@@ -1,17 +1,75 @@
-# untitled
+# Routine Tracker
 
-A new Flutter project.
+แอป Android สำหรับติดตามกิจวัตรประจำวัน สร้างกิจวัตร ติ๊กเช็กลิสต์รายวัน ตั้งแจ้งเตือน และดูสถิติย้อนหลัง
+ทำสำหรับคนที่อยากสร้างนิสัยให้ต่อเนื่อง ใช้งานได้โดยไม่ต้องสมัครสมาชิกหรือต่ออินเทอร์เน็ต
 
-## Getting Started
+โครงงานรายวิชา ENGSE608 Mobile Devices Application Design and Development ภาคการศึกษาที่ 1/2569 มทร.ล้านนา
 
-This project is a starting point for a Flutter application.
+## ภาพหน้าจอ
 
-A few resources to get you started if this is your first Flutter project:
+| ภาพรวม | รายการวันนี้ | กิจวัตร | สถิติ |
+|:---:|:---:|:---:|:---:|
+| ![หน้าภาพรวม](screenshots/home.png) | ![หน้ารายการวันนี้](screenshots/tasks.png) | ![หน้ากิจวัตร](screenshots/habits.png) | ![หน้าสถิติ](screenshots/stats.png) |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## ความสามารถหลัก
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- เพิ่ม แก้ไข และลบกิจวัตร (กดยกเลิกการลบได้) พร้อมกรองตาม 6 หมวดหมู่
+- เช็กลิสต์รายวัน เรียงตามเวลา พร้อมเปอร์เซ็นต์ความสำเร็จ
+- แจ้งเตือนรายกิจวัตร ตรงเวลาหรือล่วงหน้า 5, 10 และ 15 นาที
+- กราฟแท่งย้อนหลัง 7 วัน ปฏิทิน heatmap และจำนวนวันที่ทำครบต่อเนื่อง (streak)
+- เหรียญรางวัล 4 แบบ
+- ภาษาไทยและอังกฤษ โหมดมืด และเลือกสีธีม
+- เก็บข้อมูลไว้ในเครื่อง ปิดแอปแล้วข้อมูลไม่หาย
+
+## เทคโนโลยี
+
+| ส่วน | สิ่งที่ใช้ |
+|---|---|
+| ภาษาและเฟรมเวิร์ก | Dart, Flutter |
+| จัดการสถานะ | Provider |
+| เก็บข้อมูลในเครื่อง | shared_preferences (JSON) |
+| แจ้งเตือน | flutter_local_notifications, timezone |
+| กราฟ | fl_chart |
+| วันที่และภาษา | intl |
+
+## วิธีรัน
+
+ต้องมี Flutter SDK ที่มาพร้อม Dart 3.12.2 ขึ้นไป และเครื่อง Android หรือ Emulator
+
+```bash
+git clone https://github.com/Oracle-ama10/RoutineTracker.git
+cd RoutineTracker
+flutter pub get
+flutter run
+```
+
+สร้างไฟล์ APK:
+
+```bash
+flutter build apk --release
+```
+
+## โครงสร้างโค้ด
+
+```text
+lib/
+├── main.dart      จุดเริ่มต้นแอปและเมนูหลัก
+├── models/        ข้อมูลกิจวัตร งานรายวัน และเหรียญรางวัล
+├── providers/     สถานะของแอป การคำนวณสถิติ และการบันทึกข้อมูล
+├── services/      การตั้งเวลาแจ้งเตือน
+├── screens/       หน้าจอทั้งหมด
+├── theme/         ธีมสว่างและมืด
+└── widgets/       ส่วนประกอบหน้าจอที่ใช้ซ้ำ
+```
+
+## บทบาทของฉัน
+
+ทำคนเดียวทั้งโครงงาน (ภูริณัฐ เต๋จ๊ะ) ตั้งแต่กำหนดความสามารถของแอป ออกแบบหน้าจอ พัฒนา จนถึงทดสอบบนมือถือจริง โดยใช้ AI ช่วยเขียนโค้ด
+
+## ข้อจำกัดที่ทราบ
+
+- การแจ้งเตือนทำงานทุกวันตามเวลาที่ตั้ง ยังไม่แยกตามวันในสัปดาห์ของกิจวัตร
+- สวิตช์สรุปเช้าและเย็นในหน้าตั้งค่ายังไม่ส่งแจ้งเตือนจริง
+- เขตเวลาของการแจ้งเตือนกำหนดเป็น Asia/Bangkok
+- ทดสอบบน Android เท่านั้น
+- ยังไม่มีชุดทดสอบอัตโนมัติ

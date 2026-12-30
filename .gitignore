@@ -45,3 +45,7 @@ app.*.map.json
 /android/app/release
 
 .artifacts/
+PRESENTATION_GUIDE.md
+PROJECT_REPORT_DATA.md
+PRESENTATION_GUIDE.md
+PROJECT_REPORT_DATA.md
